@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Defending Centerland</title>
+<meta name="description" content="A national defence strategy for 2027–2031: $21.9 billion of expected war damage avoided, inside the existing $1.5 billion budget.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stephanjvl.github.io/economicsworldcup/">
+<meta property="og:title" content="Defending Centerland · Economics World Cup 2026">
+<meta property="og:description" content="A national defence strategy for 2027–2031: $21.9 billion of expected war damage avoided, inside the existing $1.5 billion budget.">
+<meta property="og:image" content="https://stephanjvl.github.io/economicsworldcup/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mountain valley with a lake, the opening image of Defending Centerland">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A scrolling story website presenting a national defence strategy for the fictional country Centerland for 2027 to 2031, made for the Economics World Cup 2026. Visitors scroll through animated sections on war risk, procurement, diplomacy, the oil refinery, financing and risk management, and explore a clickable pixel-grid defence map that switches between Plan A and Plan B. Natural mountain and forest colours, opening on a full-screen valley landscape that turns into the map, with an interactive break-even slider.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,6 +180,8 @@ button{font:inherit;color:inherit}
 #pass.h .pc{width:min(80vw,460px);flex:none;min-height:0;max-height:440px}
 .pc{background:#0e1611d0;border:1px solid #ffffff1f;color:var(--p);border-radius:22px;padding:clamp(22px,3vw,36px);min-height:clamp(260px,46vh,420px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .pc .num{font-size:clamp(44px,6vw,88px);color:var(--y)}
+#pass:not(.h) .pc{container-type:inline-size}
+#pass:not(.h) .pc .num{font-size:min(clamp(44px,6vw,88px),15cqi)!important}
 .pc p{margin:0;font-size:16px;color:#d7ddd3}
 .pc.v{background:var(--p);color:var(--k);border:0}.pc.v p{color:#33403a}.pc.v .num{color:var(--r)}
 .vs{display:flex;flex-direction:column;gap:10px}
@@ -606,7 +618,7 @@ const roDisc=new ResizeObserver(drawDisc);roDisc.observe(disc);
 /* ---------- main map ---------- */
 const msvg=$('#msvg');
 const cells=R.map((d,i)=>`<rect class="c" data-i="${i}" x="${(d.c-1)*10+.4}" y="${(d.r-1)*10+.4}" width="9.2" height="9.2" rx="1.4"/>`).join('');
-const pass=`<g class="pass"><rect x="10" y="90" width="30" height="10" fill="none" stroke="#ff5a4f" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="2" y="87" font-size="5.6" fill="#ff8a80" stroke="#121212" stroke-width="1.6" paint-order="stroke">Western Mountain Pass · not fortified</text></g>`;
+const pass=`<g class="pass"><rect x="10" y="90" width="30" height="10" fill="none" stroke="#ff5a4f" stroke-width="1.2" stroke-dasharray="2 1.5"/><path d="M7 53.5 V84 L11 89.4" fill="none" stroke="#ff8a80" stroke-width=".7" stroke-dasharray="1.6 1.2"/><g font-size="5.6" fill="#ff8a80" stroke="#121212" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round"><text x="2" y="43">Western Mountain Pass</text><text x="2" y="50.5">not fortified</text></g></g>`;
 const labels=`<g font-size="5.6" fill="#fff" stroke="#121212" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round"><text x="241" y="47">Capital</text><text x="215" y="101" text-anchor="middle">Capital Airport</text></g>`;
 msvg.innerHTML=`<defs><pattern id="hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#fff"/></pattern></defs><g id="cells">${cells}</g>${pass}<g class="ovs" id="ovs"></g>${labels}`;
 const cellEls=$$('#cells .c');
