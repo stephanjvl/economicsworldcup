@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defending Centerland</title>
+<meta name="claude:search" content="A scrolling story website presenting a national defence strategy for the fictional country Centerland for 2027 to 2031, made for the Economics World Cup 2026. Visitors scroll through animated sections on war risk, procurement, diplomacy, the oil refinery, financing and risk management, and explore a clickable pixel-grid defence map that switches between Plan A and Plan B. Natural mountain and forest colours, opening on a full-screen valley landscape that turns into the map, with an interactive break-even slider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef0ea,#0e1611);--ink:light-dark(#16211a,#eef0e8);--mute:light-dark(#56615a,#a3ada2);
+  --line:light-dark(#d4d9cf,#28352c);--card:light-dark(#fbfcf8,#16211a);
+  --y:#f0b88a;--k:#15211a;--p:#f4f2ec;--r:#c8462e;--s:#7f93a8;
+  --disp:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-stretch:118%;font-weight:850;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5.4vw,64px)}
+h3{font-size:clamp(20px,2.2vw,26px);font-stretch:110%}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.band{padding-block:clamp(56px,9vw,140px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.kick{font:600 15px/1.2 var(--body);color:var(--mute);margin-bottom:14px;display:block}
+.num{font-family:var(--disp);font-stretch:125%;font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}
+.forest{background:var(--k);color:var(--p)}
+.forest .kick,.photo .kick{color:#b9c4b6}
+.photo{position:relative;color:var(--p);isolation:isolate;overflow:hidden}
+.pbg{position:absolute;inset:-12% -6%;background:url(hero.webp) center 55%/cover;z-index:-2}
+.photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e1611d9,#0e161199 45%,#0e1611e6)}
+.photo p{color:#e6eae2}
+.black{background:var(--k);color:var(--p)}
+.black .kick{color:#a9b2a6}
+
+/* nav */
+#nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:10px max(3vw,16px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .4s}
+#nav.on{transform:none}
+#nav b{flex:none;font-family:var(--disp);font-stretch:120%;font-weight:850;white-space:nowrap}
+#nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+#nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:99px;white-space:nowrap;color:var(--mute)}
+#nav a:hover,#nav a.cur{color:var(--ink);background:var(--line)}
+
+/* plan switch */
+#sw{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,140%);
+  display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--k);color:var(--p);box-shadow:0 10px 30px #0005;transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+#sw.on{transform:translate(-50%,0)}
+#sw span{align-self:center;font-size:13px;padding:0 10px 0 12px;color:#a9b2a6;white-space:nowrap}
+.pbtn{border:0;min-height:44px;padding:0 18px;border-radius:99px;background:transparent;cursor:pointer;font-weight:600;white-space:nowrap}
+.pbtn[aria-pressed=true]{background:var(--y);color:var(--k)}
+
+/* hero */
+#hero{position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;color:var(--p);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 28px}
+#hero .top{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px}
+#hero h1{font-size:clamp(54px,11.5vw,180px);font-stretch:125%;line-height:.86;margin-top:clamp(16px,3vw,36px);text-shadow:0 4px 40px #0b141066}
+#hbg{position:absolute;inset:0;z-index:-3;overflow:hidden}
+#hbgi{position:absolute;inset:0;background:url(hero.webp) center 62%/cover;transform-origin:52% 70%}
+#hshade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#0b141099 0%,#0b141000 32%,#0b141000 55%,#0b1410e0 100%)}
+#hdark{position:absolute;inset:0;z-index:-1;background:#0e1611;opacity:0}
+#hero h1 span{display:block;overflow:hidden}
+#hero h1 i{display:block;font-style:normal}
+#htitle{position:relative;z-index:2;align-self:start}
+#hero .top{position:relative;z-index:2}
+#hmap{z-index:1;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:min(94vw,1150px);aspect-ratio:2/1;pointer-events:none;opacity:0}
+#hmap svg{width:100%;height:100%;overflow:visible}
+#hero .foot{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;z-index:2}
+#hero .lead{font-size:clamp(17px,1.6vw,21px);max-width:34ch;font-weight:500;margin:0}
+.cue{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.cue i{width:22px;height:36px;border:2px solid currentColor;border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:currentColor;animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* marquee */
+#mq{padding-block:clamp(40px,7vw,90px);overflow:hidden;border-bottom:1px solid var(--line)}
+.mrow{white-space:nowrap;font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:clamp(56px,12vw,190px);line-height:.95}
+.mrow.o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.mrow em{font-style:normal;color:var(--r);-webkit-text-stroke:0}
+
+/* risk */
+#risk{min-height:100svh;display:flex;flex-direction:column;padding-top:clamp(76px,9vh,110px);padding-bottom:24px}
+#risk .wrap{width:100%;flex:1;display:flex;flex-direction:column}
+#risk h2{font-size:clamp(28px,4.2vw,54px)}
+#risk .grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#rbig{font-size:clamp(90px,min(18vw,26vh),260px);color:var(--ink)}
+#rbig small{font-size:.42em;vertical-align:.9em}
+#ryear{font-family:var(--disp);font-stretch:125%;font-weight:850;font-size:clamp(28px,3.6vw,46px);display:flex;gap:14px;align-items:baseline}
+#ryear em{font-style:normal;color:var(--r);font-size:.5em;font-weight:700}
+#rtxt{font-size:clamp(17px,1.5vw,20px);min-height:5.4em;margin-top:18px}
+.bars{display:flex;gap:10px;align-items:end;height:min(46vh,360px);border-bottom:2px solid var(--ink)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;height:100%;border:0;background:none;cursor:pointer;padding:0}
+.bar b{display:block;width:100%;background:var(--line);border-radius:6px 6px 0 0;transition:background .3s,height .6s cubic-bezier(.2,.9,.2,1)}
+.bar span{font-weight:700;font-size:15px}
+.bar.on b{background:var(--y)}
+.bar.peak b{box-shadow:inset 0 4px 0 var(--r)}
+.blab{display:flex;gap:10px;margin-top:8px}.blab span{flex:1;text-align:center;font-size:14px;color:var(--mute)}
+
+/* reveal paragraph */
+#concl .big{font-family:var(--disp);font-stretch:108%;font-weight:700;font-size:clamp(26px,3.6vw,48px);line-height:1.12;max-width:28ch}
+#concl .big w{opacity:1}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,64px)}
+#disc{width:100%;height:300px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.note{border-left:4px solid var(--k);padding:4px 0 4px 18px;font-weight:500}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,56px)}
+.plan{border-top:3px solid var(--ink);padding-top:22px}
+.plan .tag{display:inline-block;font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:clamp(64px,8vw,110px);line-height:.85;margin-bottom:12px}
+.plan.b .tag{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.facts div{border-top:1px solid var(--line);padding-top:10px}
+.facts b{display:block;font-family:var(--disp);font-stretch:120%;font-weight:850;font-size:clamp(22px,2.4vw,32px);line-height:1}
+.facts span{font-size:13px;color:var(--mute)}
+
+/* map */
+#map{position:relative}
+#map .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+#map h2{max-width:16ch}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:#203026}
+.seg button{border:0;min-height:44px;padding:0 16px;border-radius:10px;background:transparent;color:#d7ddd3;cursor:pointer;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--p);color:var(--k)}
+.seg.big button[aria-pressed=true]{background:var(--y)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:clamp(16px,2.4vw,32px)}
+.mbox{background:#0f1912;border-radius:18px;padding:clamp(10px,2vw,22px);overflow-x:auto}
+#msvg{display:block;width:100%;min-width:480px;height:auto}
+#msvg .c{transition:fill .5s;cursor:pointer}
+#msvg .c:hover{stroke:#fff;stroke-width:.8}
+#msvg .c.sel{stroke:var(--y);stroke-width:1.4}
+#msvg .ov{transition:opacity .3s}
+#msvg .ovs.dim .ov{opacity:.12}#msvg .ovs.dim .ov.hi{opacity:1}
+#msvg text{font-family:var(--body);font-weight:600;pointer-events:none}
+.mctl{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:14px;align-items:center}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:#b4bdb1}
+.scale i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.side{display:flex;flex-direction:column;gap:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{background:#1b2a20;border-radius:12px;padding:12px}
+.stats b{display:block;font-family:var(--disp);font-stretch:120%;font-weight:850;font-size:26px;line-height:1.05}
+.stats span{font-size:13px;color:#b4bdb1}
+.stats .acc b{color:var(--y)}
+#info{background:var(--p);color:var(--k);border-radius:14px;padding:16px;min-height:150px}
+#info h3{font-size:22px;margin-bottom:6px}
+#info p{margin:0 0 6px;font-size:15px}
+#info .dd{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+#info .dd span{color:#56615a}
+.eq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto}
+.eq button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;border:1px solid #2c3d31;background:#182519;border-radius:10px;padding:6px 10px;text-align:left;cursor:pointer;font-size:14px}
+.eq button:hover,.eq button.hi{border-color:var(--y);background:#243529}
+.eq svg{width:28px;height:28px}
+.eq small{color:#a9b2a6;display:block;font-size:13px}
+.eq em{font-style:normal;font-weight:600;white-space:nowrap}
+
+/* pass */
+#pass{overflow:hidden}#pass .wrap p{color:#e6eae2}
+#ptrack{padding-inline:max(5vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
+#pass.h{height:100svh;min-height:600px;display:flex;flex-direction:column;padding-top:clamp(76px,9vh,110px);padding-bottom:24px}
+#pass.h .wrap{width:100%}
+#pass h2{font-size:clamp(28px,4.4vw,56px)}
+#pass.h #ptrack{flex:1;min-height:0;display:flex;flex-wrap:nowrap;width:max-content;gap:20px;margin-top:clamp(16px,3vh,32px);align-items:stretch}
+#pass.h .pc{width:min(80vw,460px);flex:none;min-height:0;max-height:440px}
+.pc{background:#0e1611d0;border:1px solid #ffffff1f;color:var(--p);border-radius:22px;padding:clamp(22px,3vw,36px);min-height:clamp(260px,46vh,420px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.pc .num{font-size:clamp(44px,6vw,88px);color:var(--y)}
+.pc p{margin:0;font-size:16px;color:#d7ddd3}
+.pc.v{background:var(--p);color:var(--k);border:0}.pc.v p{color:#33403a}.pc.v .num{color:var(--r)}
+.vs{display:flex;flex-direction:column;gap:10px}
+.vs div{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.vs i{display:block;height:28px;border-radius:6px;background:var(--y)}
+.vs i.g{background:#5b6a5f}
+
+/* diplomacy + oil */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(20px,3vw,44px)}
+.half{border-radius:24px;padding:clamp(22px,3.4vw,44px)}
+.half.d{background:var(--card);border:1px solid var(--line)}
+.half.o{background:var(--k);color:var(--p)}
+.verdict{display:inline-block;font-family:var(--disp);font-stretch:120%;font-weight:850;font-size:15px;padding:8px 14px;border-radius:99px;margin-bottom:18px}
+.half.d .verdict{background:var(--ink);color:var(--bg)}
+.half.o .verdict{background:var(--y);color:var(--k)}
+.rbar{margin:22px 0}
+.rbar div{display:grid;grid-template-columns:9.5em 1fr 3.4em;gap:10px;align-items:center;margin-bottom:10px;font-size:14px;font-weight:600}
+.rbar i{display:block;height:22px;border-radius:5px;background:var(--line)}
+.rbar i.y{background:var(--y)}
+.vote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 14px}
+.vlab{margin:0;font-size:clamp(18px,1.8vw,22px);font-weight:500;color:#eef0e8!important;max-width:16ch;line-height:1.3}
+.dkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#d7ddd3;margin:10px 0 22px}.dkey i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.vote .num{font-size:clamp(72px,9vw,120px);color:var(--y)}
+.dots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;width:100%;max-width:440px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#5b6a5f}
+.dots i.n{background:var(--r)}
+.half.o p{color:#d7ddd3}
+#oilv{transition:opacity .3s}
+
+/* finance */
+.fin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.yrs{display:flex;gap:clamp(8px,1.6vw,18px);align-items:end;height:340px;position:relative;border-bottom:2px solid var(--ink);margin-top:20px}
+.yr{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;position:relative}
+.yr .h{background:var(--r);border-radius:6px 6px 0 0;transition:height .7s cubic-bezier(.2,.9,.2,1)}
+.yr .d{background:var(--ink);transition:height .7s cubic-bezier(.2,.9,.2,1)}
+.yr .h:empty{min-height:0}
+.yr b{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:14px;transition:bottom .7s cubic-bezier(.2,.9,.2,1)}
+.bline{position:absolute;left:-6px;right:-6px;border-top:2px dashed var(--r);transition:bottom .7s cubic-bezier(.2,.9,.2,1)}
+.bline span{position:absolute;right:0;top:-24px;font-size:13px;font-weight:600;color:var(--r);background:var(--bg);padding:0 4px}
+.ylab{display:flex;gap:clamp(8px,1.6vw,18px);margin-top:8px}.ylab span{flex:1;text-align:center;font-size:14px;color:var(--mute)}.ylab b{display:block;color:var(--ink);font-size:15px;white-space:nowrap}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+
+/* economic */
+#econ{padding-top:0}
+#estage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
+#ebig{font-size:clamp(76px,15vw,220px);color:var(--y);margin:10px 0 6px}
+#ebig small{display:block;margin-top:.15em;font-size:.32em;color:var(--p);font-stretch:110%}
+.etrack{position:relative;height:56px;background:#203026;border-radius:12px;overflow:hidden;margin:20px 0 10px}
+.etrack i{position:absolute;inset:0 auto 0 0;background:var(--y);border-radius:12px}
+.etrack i.gone{background:repeating-linear-gradient(135deg,#33403a 0 8px,#2b2b29 8px 16px)}
+.erow{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#b4bdb1;flex-wrap:wrap}
+.etxt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,64px);margin-top:clamp(28px,4vw,56px)}
+.etxt p{color:#d7ddd3}
+
+/* risk mgmt */
+.rm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+#rmsvg{width:100%;height:360px;display:block}
+.sl{margin-top:16px}
+.sl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--r);font-size:16px}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 18px}
+.ro div{border-radius:14px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.ro b{display:block;font-family:var(--disp);font-stretch:120%;font-weight:850;font-size:clamp(22px,2.4vw,30px);line-height:1.1;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.ro .neg b{color:var(--r)}
+.ro .win{outline:3px solid var(--y);outline-offset:-3px}
+.small{font-size:14px;color:var(--mute)}
+.bk{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}.bk i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* closing */
+#end{min-height:90svh;display:flex;flex-direction:column;justify-content:center}
+#end h2{font-size:clamp(46px,9vw,140px);font-stretch:125%;line-height:.9;max-width:12ch}
+#end .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:clamp(28px,5vw,64px)}
+#end .row div{border-top:2px solid #f4f2ec88;padding-top:12px}
+.why{margin-top:clamp(28px,4vw,48px);background:#0e1611c4;border:1px solid #ffffff22;border-radius:20px;padding:clamp(20px,3vw,32px)}
+.why h3{margin-bottom:12px}
+.why ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 32px}
+.why li{padding-left:22px;position:relative;font-size:15px;line-height:1.45;color:#e6eae2}
+.why li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--y)}
+#end .row b{display:block;font-family:var(--disp);font-stretch:120%;font-weight:900;font-size:clamp(30px,3.4vw,46px);line-height:1}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;padding:28px max(5vw,16px) 96px}
+
+@media(max-width:860px){
+  #risk .grid,.mgrid,.fin,.rm{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #hmap{width:130vw}
+  .bars{height:22svh}#rbig{font-size:clamp(68px,min(20vw,15svh),130px)}#rtxt{min-height:6.4em;margin-top:6px;font-size:16px}#risk .grid{gap:14px;margin-top:10px;align-items:start}#risk .hint{display:none}
+  .eq{max-height:none}
+}
+@media(max-width:600px){#nav b{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tfoot td{border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav id="nav" aria-label="Sections">
+  <b>Centerland 27–31</b>
+  <div class="scroll">
+    <a href="#risk">War risk</a><a href="#defence">Plans</a><a href="#map">Map</a><a href="#pass">Mountain pass</a><a href="#dip">Diplomacy &amp; oil</a><a href="#finance">Financing</a><a href="#econ">Analysis</a><a href="#rmgmt">Risk</a>
+  </div>
+</nav>
+
+<div id="sw" role="group" aria-label="Choose plan">
+  <span>Showing</span>
+  <button class="pbtn" data-plan="A" aria-pressed="true">Plan A</button>
+  <button class="pbtn" data-plan="B" aria-pressed="false">Plan B</button>
+</div>
+
+<header id="hero">
+  <div id="hbg" aria-hidden="true"><div id="hbgi"></div></div><div id="hshade"></div><div id="hdark"></div>
+  <div class="top"><span>Bartley &amp; Associates</span><span>Economics World Cup 2026</span></div>
+  <div id="htitle">
+    <h1><span><i>Defending</i></span><span><i>Centerland</i></span></h1>
+  </div>
+  <div id="hmap" aria-hidden="true"><svg viewBox="0 0 320 160" id="hsvg"><g id="hg"></g></svg></div>
+  <div class="foot">
+    <p class="lead">A national defence strategy for 2027–2031: $21.9 billion of expected war damage avoided, inside the existing $1.5 billion budget.</p>
+    <div class="cue"><i></i>Scroll</div>
+  </div>
+</header>
+
+<section id="risk" class="band">
+  <div class="wrap">
+    <span class="kick">1. Conflict risk assessment</span>
+    <h2>Our estimated probability of war</h2>
+    <div class="grid">
+      <div>
+        <div id="ryear">2027 <em id="rpeak"></em></div>
+        <div id="rbig" class="num"><span id="rpct">15</span><small>%</small></div>
+        <p id="rtxt"></p>
+      </div>
+      <div>
+        <div class="bars" id="bars"></div>
+        <div class="blab" id="blab"></div>
+        <p class="small hint" style="margin-top:12px">Tap a year, or keep scrolling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="concl" class="band forest">
+  <div class="wrap">
+    <span class="kick">Conclusion</span>
+    <p class="big" id="rev">After assessing all the different estimates of war, we can conclude that the probability of war peaks in 2029 due to a shift in the military balance of power. However, strong economic interdependence and the high opportunity costs of war keep the overall risk relatively low.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <span class="kick">A significant discrepancy</span>
+      <h3 style="margin-bottom:16px">The General and the Intelligence Director disagree</h3>
+      <svg id="disc" role="img" aria-label="Line chart: the General's estimate falls from 25% to 10% while the Intelligence Director's rises from 5% to 35%; our estimate stays between 10% and 18%."></svg>
+      <div class="legend"><span><i style="background:var(--s)"></i>The General</span><span><i style="background:var(--r)"></i>Intelligence Director</span><span><i style="background:var(--ink)"></i>Our estimate</span></div>
+    </div>
+    <div>
+      <p>We have identified a significant discrepancy between the General’s and the Intelligence Director’s estimated annual probability of war. Since the Intelligence Director also shares relevant intelligence with the General, this difference raises questions about the underlying information and assumptions behind their predictions.</p>
+      <p>We therefore recommend conducting an additional investigation to identify the reasons for this disagreement. We propose receiving a detailed assessment report by the end of 2028.</p>
+      <p class="note">Until then, we recommend maintaining the current defence budget to ensure responsible budget allocation and avoid unnecessary government expenditure. However, if the report indicates that the probability of war is increasing, particularly from 2029 onwards, we recommend considering an increase in the defence budget. This would provide the government with sufficient financial flexibility to strengthen its defence strategy in response to the changing risk assessment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="defence" class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kick">2. Defence procurement and deployment</span>
+    <h2>Two plans. One budget line.</h2>
+    <div class="plans">
+      <article class="plan a">
+        <span class="tag">A</span>
+        <h3>Fiscally constrained defence</h3>
+        <div class="facts"><div><b>$7.46bn</b><span>total cost</span></div><div><b>−38.9%</b><span>expected damage</span></div><div><b>$2.93</b><span>avoided per $1</span></div></div>
+        <p>Plan A keeps Centerland's defence spending within the existing annual budget of $1.5 billion. It buys a single fighter jet squadron operating from Capital Airport, five air-defence batteries and two tank companies, all purchased in 2027 and financed in instalments. The 10% financing fee is the price of front-loading protection: the full defence is operational from year one, and spending stays level at roughly $1.49 billion a year, in line with the Ministry of Finance's preference for smooth expenditure.</p>
+        <p>Over 2027-2031 the plan costs $7.46 billion and reduces expected economic damage from $56.3 billion to $34.4 billion, a reduction of 38.9%. Its total risk-adjusted cost (expenditure plus residual expected damage) is $41.9 billion, a net benefit of $14.4 billion compared with doing nothing. Each dollar spent avoids $2.93 of expected damage. The plan is also robust to forecasting error: it remains economically justified unless the true probability of war is more than roughly two-thirds lower than our estimate.</p>
+      </article>
+      <article class="plan b">
+        <span class="tag">B</span>
+        <h3>Expanded defence using healthcare funding</h3>
+        <div class="facts"><div><b>$11.23bn</b><span>total cost</span></div><div><b>−48.9%</b><span>expected damage</span></div><div><b>$1.50</b><span>per extra $1</span></div></div>
+        <p>Plan B extends Plan A by redirecting the full $1 billion annual hospital allowance to defence, raising the budget to $2.5 billion a year. The additional funds buy extra protection, including radar coverage and site hardening of high-value regions. Total spending rises to $11.23 billion, of which $3.73 billion is diverted from healthcare, and expected damage falls to $28.8 billion, a reduction of 48.9%.</p>
+        <p>Plan B lowers total risk-adjusted cost to $40.0 billion, a net benefit of $16.3 billion. However, it exhibits diminishing marginal returns: the extra $3.77 billion avoids only $1.50 of damage per dollar, compared with $2.93 for the first $7.46 billion. Plan B is also a larger bet. It outperforms Plan A only if the probability of war is at least about two-thirds of our estimate, and it loses more if the threat fails to materialise. Crucially, its net benefit does not account for the opportunity cost of the healthcare services forgone, which could easily outweigh its $1.9 billion advantage over Plan A.</p>
+        <p>All Plan B investments are purchased in 2027 and are operational from 1 January 2027. Fifteen of the sixteen purchases are financed in installments through 2031 (with the 10% fee), and one tank company is paid upfront.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="band black">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Deployment map · state from 2027</span><h2>Where every unit stands</h2></div>
+      <div class="seg big" role="group" aria-label="Plan on the map"><button data-plan="A" aria-pressed="true">Plan A</button><button data-plan="B" aria-pressed="false">Plan B</button></div>
+    </div>
+    <div class="mgrid">
+      <div>
+        <div class="mbox"><svg id="msvg" viewBox="-2 -2 324 164" role="img" aria-label="Grid map of Centerland's 313 regions with the selected plan's defence coverage"></svg></div>
+        <div class="mctl">
+          <div class="seg" role="group" aria-label="Map layer" id="modes"><button data-m="terrain" aria-pressed="true">Terrain</button><button data-m="threat" aria-pressed="false">Threat</button><button data-m="before" aria-pressed="false">Risk before</button><button data-m="after" aria-pressed="false">Risk after</button></div>
+          <div class="scale" id="scale"></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="stats" id="mstats"></div>
+        <div id="info"></div>
+        <ul class="eq" id="eq" aria-label="Units in this plan"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pass" class="band photo"><div class="pbg" id="pbg"></div>
+  <div class="wrap">
+    <span class="kick">Western Mountain Pass</span>
+    <h2 style="max-width:18ch">Profitable, but not the best use of a dollar</h2>
+    <p style="margin-top:14px;font-size:17px">Although fortifying the Western Mountain Pass is economically profitable, we have decided not to include it in our defence strategy.</p>
+  </div>
+  <div id="ptrack">
+    <div class="pc"><span class="num">$3.3bn</span><p>The total investment amounts to $3.3 billion, including interest.</p></div>
+    <div class="pc"><span class="num">$4.26bn</span><p>Based on our calculations, the fortifications would prevent approximately $4.26 billion in expected economic damage between 2027 and 2031.</p></div>
+    <div class="pc"><span class="num">+$959M</span><p>This results in a positive net benefit of approximately $959 million, equivalent to a return of 29.1%.</p></div>
+    <div class="pc"><div class="vs"><div>Pass<i class="g" style="width:44%"></i></div><div>Plan A<i style="width:100%"></i></div></div><span class="num" style="font-size:clamp(44px,5vw,72px)">$1.29 vs $2.93</span><p>However, the investment generates only $1.29 in avoided damage per dollar invested, compared to $2.93 for our existing defence strategy.</p></div>
+    <div class="pc v"><span class="num">Not built</span><p>Due to our limited annual defence budget of $1.5 billion, we believe our resources can be allocated more efficiently to other defensive investments. Therefore, despite its positive net benefit, we have decided that fortifying the Western Mountain Pass is not the most cost-effective option.</p></div>
+  </div>
+</section>
+
+<section id="dip" class="band">
+  <div class="wrap">
+    <span class="kick">3. Diplomacy and the oil refinery</span>
+    <h2 style="margin-bottom:clamp(24px,4vw,48px)">Two offers we weighed</h2>
+    <div class="split">
+      <article class="half d" id="hd">
+        <span class="verdict">No diplomacy in 2027–2031</span>
+        <h3>Diplomacy</h3>
+        <div class="rbar" aria-label="Avoided damage per dollar">
+          <div>Diplomacy<i style="width:35%"></i><span>$1.03</span></div>
+          <div>Plan A equipment<i class="y" style="width:100%"></i><span>$2.93</span></div>
+        </div>
+        <p>We have decided not to invest in diplomacy during 2027–2031. Although diplomacy generates an estimated $1.03 in avoided damage per dollar invested, military equipment provides a higher return of $2.93 per dollar in Plan A. Furthermore, our annual defence budget of $1.5 billion is almost fully allocated. Investing in diplomacy would therefore require additional funding from the healthcare budget, which the Minister of Finance wants to minimise. We will prioritise military equipment to achieve a higher economic return.</p>
+      </article>
+      <article class="half o" id="ho">
+        <span class="verdict" id="oilv">Plan A: reject the oil deal</span>
+        <h3>Oil deal</h3>
+        <div class="vote"><span class="num">83%</span><p class="vlab">of the population voted <b>against</b> oil production in 2025</p></div><div class="dots" id="dots" aria-hidden="true"></div><div class="dkey"><span><i style="background:var(--r)"></i>83 in 100 against</span><span><i style="background:#5b6a5f"></i>17 in 100 other</span></div>
+        <p>We have decided not to reopen the oil refinery under Plan A. Although the deal with Northland would generate $1.75 billion in additional revenue over five years, reopening the refinery involves significant political, environmental and economic risks. Since 83% of the population voted against oil production, reversing this decision could create political costs and negative externalities. Furthermore, the refinery is located in a high-risk zone, making the investment vulnerable to potential war damage.</p>
+        <p>However, if we choose Plan B, we would accept the oil deal. The additional revenue would primarily replace the healthcare budget allocated to defence, reducing the need to redirect public healthcare funds. This would allow us to strengthen national security while returning the financial benefits to society through improved security and healthcare funding.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="finance" class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kick">4. Financing national defence</span>
+    <h2 style="max-width:20ch" id="fh">$1.492 billion a year, inside a $1.5 billion budget</h2>
+    <div class="fin" style="margin-top:clamp(24px,4vw,48px)">
+      <div>
+        <div class="yrs" id="yrs"><div class="bline" id="bline"></div></div>
+        <div class="ylab" id="ylab"></div>
+        <div class="key"><span><i style="background:var(--ink)"></i>Defence budget</span><span><i style="background:var(--r)"></i>Hospital money</span><span><i style="border-top:2px dashed var(--r);height:0;border-radius:0;vertical-align:4px"></i>Budget limit $1,500M</span></div>
+        <div class="scroll" style="margin-top:28px">
+          <table class="stack" id="itab"><thead><tr><th>Item</th><th>Coverage</th><th>Payment</th><th class="n">Per year $M</th><th class="n">2027–31 $M</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        </div>
+      </div>
+      <div>
+        <p>Our proposed strategy (Plan A) requires a total investment of $7.46 billion over the five-year period (2027–2031). Annual expenditure amounts to $1.492 billion, remaining within the existing annual defence budget of $1.5 billion. Therefore, no additional government funding or reallocation from the healthcare budget is required.</p>
+        <p>To minimise the financial burden, we choose to pay for our purchases in installments. Although this involves a 10% interest fee, it spreads expenditure evenly across the five years and allows defence systems to become operational immediately in 2027. The total expenditure, including operating costs and interest, is $7.46 billion.</p>
+        <p>If additional protection becomes necessary, Plan B offers an alternative by redirecting part of the healthcare budget towards defence. This would require an additional $3.73 billion over five years, increasing total defence expenditure to $11.23 billion. In return, expected economic damage would decrease by an additional $5.64 billion compared to Plan A.</p>
+        <p class="note">We therefore consider Plan A financially sustainable, while keeping Plan B as a contingency option if the security situation deteriorates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="econ" class="band black">
+  <div class="wrap">
+    <div id="estage">
+    <span class="kick">5. Economic analysis · expected damage 2027–2031</span>
+    <div id="ebig" class="num">$<span id="eval">56.316</span><small> billion</small></div>
+    <div class="etrack"><i class="gone" style="width:100%"></i><i id="ebar" style="width:100%"></i></div>
+    <div class="erow"><span>Without defence: $56.316bn</span><span id="elab">With Plan A: $34.436bn · −38.9%</span></div>
+    </div>
+    <div class="etxt">
+      <div>
+        <p>Between 2027 and 2031, Centerland faces an expected economic loss of $56.316 billion if no defensive investments are made. This represents the total economic value at risk due to a potential war.</p>
+        <p>By implementing Plan A, which requires a total investment of $7.46 billion, the expected economic damage decreases to $34.436 billion. This means our defensive investments reduce the expected losses by approximately $21.88 billion, or 38.9%.</p>
+      </div>
+      <div>
+        <p>Although the strategy requires significant government expenditure, the reduction in potential economic damage is substantially greater than the investment itself. Therefore, Plan A provides a positive economic return and helps minimise Centerland’s total expected economic costs.</p>
+        <p>As an alternative, Plan B would reduce the expected economic damage even further, to $28.793 billion. Although this requires a higher defence investment of $11.23 billion, it avoids an additional $5.64 billion in economic damage compared to Plan A. However, this would require redirecting $3.73 billion from the healthcare budget, creating an opportunity cost for public services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rmgmt" class="band">
+  <div class="wrap">
+    <span class="kick">6. Risk management</span>
+    <h2 style="max-width:18ch">What if we got the odds wrong?</h2>
+    <div class="rm" style="margin-top:clamp(24px,4vw,48px)">
+      <div>
+        <svg id="rmsvg" role="img" aria-label="Net benefit of Plan A and Plan B against the probability of war as a multiple of our estimate"></svg>
+        <div class="sl">
+          <label for="k"><span>True probability of war vs. our estimate</span><output id="kout">1.00×</output></label>
+          <input type="range" id="k" min="0.25" max="2" step="0.05" value="1">
+        </div>
+        <ul class="bk"><li><i style="background:var(--ink)"></i>Plan A breaks even at 0.34× our estimate</li><li><i style="background:var(--r)"></i>Plan B breaks even at 0.41×</li><li><i style="border:2px solid var(--ink)"></i>Plan B beats Plan A above 0.67×</li></ul>
+      </div>
+      <div>
+        <div class="ro"><div id="roa"><b></b><span>Net benefit Plan A</span></div><div id="rob"><b></b><span>Net benefit Plan B</span></div></div>
+        <p>Our analysis shows that both plans become more economically beneficial as the probability of war increases. If the actual probability is lower than expected, the defence investments may result in a financial loss due to the costs of unused protection.</p>
+        <p>Plan A has a lower break-even point, making it the less risky option. If the probability of war is higher than expected, its net benefit increases significantly.</p>
+        <p>Plan B has a higher break-even point because it requires greater investment. This makes it riskier when the probability of war is low. However, if the probability is higher than expected, Plan B generates a greater net benefit than Plan A.</p>
+        <p class="small">Net benefit = expected damage without defence − (plan spend + expected damage with the plan), in $ millions, scaled linearly with the multiple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="band photo"><div class="pbg" id="ebg"></div>
+  <div class="wrap">
+    <span class="kick">Our recommendation</span>
+    <h2>Plan A is the safer option.</h2>
+    <p style="margin-top:22px;font-size:clamp(18px,1.8vw,22px);max-width:52ch">Overall, Plan A is the safer option, while Plan B offers a higher potential economic return when the risk of war increases.</p>
+    <div class="row">
+      <div><b>$7.46bn</b>spent 2027–2031</div>
+      <div><b>$21.88bn</b>expected damage avoided</div>
+      <div><b>$14.4bn</b>net benefit</div>
+      <div><b>$0</b>taken from healthcare</div>
+      <div><b>$2.93</b>damage avoided per $1</div>
+      <div><b>−38.9%</b>expected damage</div>
+    </div>
+    <div class="why">
+      <h3>Why we recommend Plan A</h3>
+      <ul>
+        <li>It fits the existing budget: $1,492M a year against $1,500M, with $8M to spare each year.</li>
+        <li>Every dollar avoids $2.93 of expected damage. Plan B’s extra dollars avoid only $1.50.</li>
+        <li>It stays profitable unless the real chance of war is about two-thirds lower than our estimate.</li>
+        <li>No hospital money, no oil deal and no diplomacy spending are needed.</li>
+        <li>Everything is operational from 2027, paid in level instalments of about $1.49bn a year.</li>
+        <li>Plan B stays ready as a contingency if the assessment report at the end of 2028 shows rising risk.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="black"><span>Bartley &amp; Associates · Economics World Cup 2026 · Final round case study</span><span>All amounts in US dollars. Centerland is a fictional country.</span></footer>
+
+<script type="application/json" id="regions">[[10,1,"Rural area","Very Low",0,200,15.2,15.2,15.2],[11,1,"Mountain","Very Low",1,50,3.8,3.8,3.8],[13,1,"Mountain","Very Low",1,50,3.8,3.8,3.8],[14,1,"Mountain","Very Low",1,50,3.8,3.8,3.8],[15,1,"Rural area","Very Low",0,200,15.2,15.2,15.2],[10,2,"Rural area","Very Low",1,200,15.2,15.2,15.2],[11,2,"Mountain","Very Low",1,50,3.8,3.8,3.8],[12,2,"Mountain","Very Low",1,50,3.8,2.28,1.9],[13,2,"Mountain","Very Low",1,50,3.8,2.28,1.9],[14,2,"Mountain","Very Low",1,50,3.8,2.28,1.9],[15,2,"Rural area","Very Low",1,200,15.2,15.2,15.2],[16,2,"Rural area","Low",0,200,22.8,22.8,22.8],[20,2,"Rural area","Low",0,200,22.8,22.8,22.8],[21,2,"Rural area","Low",0,200,22.8,22.8,22.8],[22,2,"Forest","Low",0,100,11.4,11.4,11.4],[25,2,"Rural area","Low",0,200,22.8,22.8,22.8],[26,2,"River","High",0,0,0,0,0],[27,2,"Rural area","Medium",0,200,38,38.0,38.0],[28,2,"City","Medium",0,1600,304,304,304],[8,3,"Rural area","Very Low",0,200,15.2,15.2,15.2],[9,3,"Rural area","Very Low",1,200,15.2,15.2,15.2],[10,3,"Mountain","High",1,50,15.2,15.2,15.2],[11,3,"Mountain","High",1,50,15.2,15.2,15.2],[12,3,"Reservoir","High",0,1600,486.4,291.84,243.2],[13,3,"Reservoir","High",0,1600,486.4,291.84,243.2],[14,3,"Reservoir","High",0,1600,486.4,291.84,243.2],[15,3,"Mountain","High",1,50,15.2,15.2,15.2],[16,3,"Rural area","Low",1,200,22.8,22.8,22.8],[18,3,"Rural area","Low",0,200,22.8,11.4,9.12],[19,3,"Rural area","Low",0,200,22.8,11.4,11.4],[20,3,"Airport","High",0,1200,364.8,182.4,182.4],[21,3,"Airport","High",0,1200,364.8,182.4,182.4],[22,3,"Forest","Low",0,100,11.4,5.7,5.7],[23,3,"Forest","Low",0,100,11.4,5.7,5.7],[24,3,"Rural area","Low",0,200,22.8,11.4,11.4],[25,3,"Bridge","High",0,2100,638.4,319.2,319.2],[26,3,"Bridge","High",0,2100,638.4,319.2,319.2],[27,3,"City","Medium",0,1600,304,304,304],[28,3,"City","Medium",0,1600,304,304,304],[29,3,"City","Medium",0,1600,304,304,304],[30,3,"City","Medium",0,1600,304,304,304],[8,4,"Rural area","Very Low",0,200,15.2,15.2,15.2],[9,4,"Rural area","Very Low",1,200,15.2,15.2,15.2],[10,4,"Mountain","High",1,50,15.2,15.2,15.2],[11,4,"Mountain","High",1,50,15.2,15.2,15.2],[12,4,"Industrial area","High",0,2300,699.2,419.52,349.6],[13,4,"Industrial area","High",0,2300,699.2,419.52,349.6],[14,4,"Industrial area","High",0,2300,699.2,419.52,349.6],[15,4,"Forest","High",1,100,30.4,30.4,30.4],[16,4,"Rural area","Low",1,200,22.8,22.8,22.8],[17,4,"Rural area","Low",0,200,22.8,11.4,9.12],[18,4,"Industrial area","Very High",0,2300,1398.4,699.2,559.36],[19,4,"Industrial area","Very High",0,2300,1398.4,699.2,699.2],[20,4,"Rural area","Low",0,200,22.8,11.4,11.4],[21,4,"Rural area","Low",0,200,22.8,11.4,11.4],[22,4,"Forest","Low",0,100,11.4,5.7,5.7],[23,4,"Forest","Low",0,100,11.4,5.7,5.7],[24,4,"Rural area","Low",0,200,22.8,11.4,11.4],[25,4,"River","Very Low",0,0,0,0,0],[26,4,"Rural area","Low",0,200,22.8,11.4,11.4],[27,4,"Rural area","Medium",0,200,38,38.0,38.0],[28,4,"City","Medium",0,1600,304,304,304],[29,4,"City","Medium",0,1600,304,304,304],[30,4,"Rural area","Medium",0,200,38,38.0,38.0],[31,4,"Rural area","Medium",0,200,38,38.0,38.0],[8,5,"Rural area","Very Low",0,200,15.2,15.2,15.2],[9,5,"Rural area","Very Low",0,200,15.2,15.2,15.2],[10,5,"Rural area","High",1,200,60.8,60.8,60.8],[11,5,"Forest","High",1,100,30.4,30.4,30.4],[12,5,"River","High",0,0,0,0,0],[13,5,"River","Very Low",0,0,0,0,0],[14,5,"River","High",0,0,0,0,0],[15,5,"Rural area","High",1,200,60.8,60.8,60.8],[16,5,"Forest","Low",0,100,11.4,11.4,11.4],[17,5,"Rural area","Low",0,200,22.8,11.4,9.12],[18,5,"Rural area","Low",0,200,22.8,11.4,9.12],[19,5,"Rural area","Low",0,200,22.8,11.4,11.4],[20,5,"Rural area","Low",0,200,22.8,11.4,11.4],[21,5,"Rural area","High",0,200,60.8,30.4,30.4],[22,5,"Capital","High",0,3300,1003.2,501.6,326.04],[23,5,"Capital","High",0,3300,1003.2,501.6,326.04],[24,5,"Rural area","High",0,200,60.8,30.4,30.4],[25,5,"River","High",0,0,0,0,0],[26,5,"Rural area","High",0,200,60.8,30.4,30.4],[27,5,"Rural area","Very Low",0,200,15.2,15.2,15.2],[28,5,"Rural area","Very Low",0,200,15.2,15.2,15.2],[29,5,"Forest","Very Low",0,100,7.6,7.6,7.6],[30,5,"Forest","Very Low",0,100,7.6,7.6,7.6],[31,5,"Forest","Very Low",0,100,7.6,7.6,7.6],[32,5,"Rural area","Very Low",0,200,15.2,15.2,15.2],[6,6,"Rural area","Very Low",0,200,15.2,15.2,15.2],[7,6,"Rural area","Very Low",1,200,15.2,15.2,15.2],[8,6,"City","Very Low",0,1600,121.6,121.6,121.6],[9,6,"Forest","Very Low",0,100,7.6,7.6,7.6],[10,6,"Rural area","High",0,200,60.8,60.8,60.8],[11,6,"Rural area","High",0,200,60.8,60.8,60.8],[12,6,"Rural area","High",0,200,60.8,60.8,60.8],[13,6,"Rural area","High",0,200,60.8,60.8,60.8],[14,6,"Bridge","High",0,2100,638.4,638.4,638.4],[15,6,"Rural area","High",0,200,60.8,60.8,60.8],[16,6,"Forest","Low",0,100,11.4,11.4,11.4],[17,6,"Industrial area","Very High",0,2300,1398.4,699.2,363.58],[18,6,"Rural area","Low",0,200,22.8,11.4,5.93],[19,6,"Rural area","Low",0,200,22.8,11.4,11.4],[20,6,"Rural area","Low",0,200,22.8,11.4,11.4],[21,6,"Capital","High",0,3300,1003.2,501.6,501.6],[22,6,"Capital","High",0,3300,1003.2,501.6,326.04],[23,6,"Capital","High",0,3300,1003.2,501.6,326.04],[24,6,"Capital","High",0,3300,1003.2,501.6,501.6],[25,6,"Bridge","High",0,2100,638.4,319.2,319.2],[26,6,"Bridge","High",0,2100,638.4,319.2,319.2],[27,6,"Rural area","Very Low",0,200,15.2,15.2,15.2],[28,6,"Rural area","Very Low",0,200,15.2,15.2,15.2],[29,6,"Rural area","Very Low",0,200,15.2,15.2,15.2],[30,6,"Forest","Very Low",0,100,7.6,7.6,7.6],[31,6,"Forest","Very Low",0,100,7.6,7.6,7.6],[32,6,"Forest","Very Low",0,100,7.6,7.6,7.6],[2,7,"Rural area","Very Low",0,200,15.2,15.2,15.2],[3,7,"Mountain","Very Low",1,50,3.8,3.8,3.8],[5,7,"Mountain","Very Low",1,50,3.8,3.8,3.8],[6,7,"Mountain","Very Low",1,50,3.8,3.8,3.8],[7,7,"Forest","Very Low",1,100,7.6,7.6,7.6],[8,7,"Forest","Very Low",0,100,7.6,7.6,7.6],[9,7,"Rural area","Very Low",0,200,15.2,15.2,15.2],[10,7,"Rural area","High",0,200,60.8,60.8,60.8],[11,7,"Rural area","High",0,200,60.8,60.8,60.8],[12,7,"Rural area","High",0,200,60.8,60.8,60.8],[13,7,"Rural area","High",0,200,60.8,60.8,60.8],[14,7,"River","Very Low",0,0,0,0,0],[15,7,"Rural area","High",0,200,60.8,60.8,60.8],[16,7,"Rural area","Low",0,200,22.8,22.8,22.8],[17,7,"Industrial area","Very High",0,2300,1398.4,699.2,363.58],[18,7,"Industrial area","Very High",0,2300,1398.4,699.2,363.58],[19,7,"Rural area","Low",0,200,22.8,11.4,11.4],[20,7,"Rural area","Low",0,200,22.8,11.4,11.4],[21,7,"Rural area","High",0,200,60.8,30.4,30.4],[22,7,"Capital","High",0,3300,1003.2,501.6,501.6],[23,7,"Capital","High",0,3300,1003.2,501.6,326.04],[24,7,"Capital","High",0,3300,1003.2,501.6,326.04],[25,7,"Rural area","High",0,200,60.8,30.4,30.4],[26,7,"River","Very Low",0,0,0,0,0],[27,7,"Rural area","Very Low",0,200,15.2,15.2,15.2],[28,7,"City","High",0,1600,486.4,486.4,486.4],[29,7,"City","High",0,1600,486.4,486.4,486.4],[30,7,"Rural area","Very Low",0,200,15.2,15.2,15.2],[31,7,"Rural area","Very Low",0,200,15.2,15.2,15.2],[2,8,"Forest","Very Low",1,100,7.6,7.6,7.6],[3,8,"Mountain","Very Low",1,50,3.8,3.8,3.8],[4,8,"Mountain","Very Low",1,50,3.8,3.8,3.8],[5,8,"Mountain","Very Low",1,50,3.8,3.8,3.8],[6,8,"Mountain","Very Low",1,50,3.8,3.8,3.8],[7,8,"Rural area","Very Low",1,200,15.2,15.2,15.2],[8,8,"Rural area","Very Low",0,200,15.2,15.2,15.2],[9,8,"Rural area","Very Low",0,200,15.2,15.2,15.2],[10,8,"Rural area","High",0,200,60.8,60.8,36.48],[11,8,"Rural area","High",0,200,60.8,60.8,36.48],[12,8,"Rural area","High",0,200,60.8,60.8,30.4],[13,8,"River","High",0,0,0,0,0],[14,8,"River","High",0,0,0,0,0],[15,8,"City","High",0,1600,486.4,486.4,243.2],[16,8,"Rural area","Low",0,200,22.8,22.8,22.8],[17,8,"Rural area","Low",0,200,22.8,11.4,9.12],[18,8,"Rural area","Low",0,200,22.8,11.4,9.12],[19,8,"Rural area","Low",0,200,22.8,11.4,11.4],[20,8,"Rural area","Low",0,200,22.8,11.4,11.4],[21,8,"Rural area","High",0,200,60.8,30.4,30.4],[22,8,"Rural area","High",0,200,60.8,30.4,30.4],[23,8,"Capital","High",0,3300,1003.2,501.6,326.04],[24,8,"Rural area","High",0,200,60.8,30.4,19.76],[25,8,"Rural area","High",0,200,60.8,30.4,30.4],[26,8,"River","High",0,0,0,0,0],[27,8,"Rural area","Very Low",0,200,15.2,15.2,15.2],[28,8,"Rural area","Very Low",0,200,15.2,15.2,15.2],[29,8,"City","High",0,1600,486.4,486.4,486.4],[30,8,"Rural area","Very Low",0,200,15.2,15.2,15.2],[31,8,"Rural area","Very Low",0,200,15.2,15.2,15.2],[1,9,"City","Very High",0,1600,972.8,583.68,583.68],[2,9,"Rural area","Very Low",1,200,15.2,9.12,9.12],[3,9,"Rural area","Very Low",1,200,15.2,9.12,9.12],[4,9,"Rural area","Very Low",1,200,15.2,15.2,15.2],[5,9,"Rural area","Very Low",1,200,15.2,15.2,15.2],[6,9,"Rural area","Very Low",1,200,15.2,15.2,15.2],[7,9,"Rural area","Very Low",1,200,15.2,15.2,15.2],[8,9,"Rural area","Very Low",0,200,15.2,15.2,15.2],[9,9,"Rural area","Very Low",0,200,15.2,15.2,15.2],[10,9,"City","High",0,1600,486.4,486.4,243.2],[11,9,"City","High",0,1600,486.4,486.4,291.84],[12,9,"City","High",0,1600,486.4,486.4,291.84],[13,9,"Bridge","High",0,2100,638.4,638.4,383.04],[14,9,"City","High",0,1600,486.4,291.84,291.84],[15,9,"City","High",0,1600,486.4,291.84,291.84],[16,9,"Forest","Low",0,100,11.4,6.84,11.4],[17,9,"Forest","Low",0,100,11.4,5.7,5.7],[18,9,"Rural area","Low",0,200,22.8,11.4,11.4],[19,9,"Rural area","Low",0,200,22.8,11.4,11.4],[20,9,"Rural area","Low",0,200,22.8,11.4,11.4],[21,9,"Airport","High",0,1200,364.8,182.4,182.4],[22,9,"Airport","High",0,1200,364.8,182.4,182.4],[23,9,"Airport","High",0,1200,364.8,182.4,182.4],[24,9,"Rural area","High",0,200,60.8,30.4,30.4],[25,9,"Rural area","High",0,200,60.8,30.4,30.4],[26,9,"River","High",0,0,0,0,0],[27,9,"River","Very Low",0,0,0,0,0],[28,9,"Rural area","Very Low",1,200,15.2,15.2,15.2],[29,9,"Forest","Very Low",1,100,7.6,7.6,7.6],[30,9,"Forest","Very Low",0,100,7.6,7.6,7.6],[1,10,"City","Very High",0,1600,972.8,583.68,583.68],[2,10,"Forest","Very High",0,100,60.8,36.48,36.48],[3,10,"Forest","Very High",0,100,60.8,36.48,36.48],[4,10,"Forest","Very High",0,100,60.8,60.8,60.8],[5,10,"Industrial area","Very High",0,2300,1398.4,839.04,349.6],[6,10,"Industrial area","Very High",0,2300,1398.4,545.38,454.48],[7,10,"Rural area","Very High",0,200,121.6,47.42,39.52],[8,10,"Rural area","Very High",0,200,121.6,121.6,121.6],[9,10,"Rural area","Very High",0,200,121.6,121.6,121.6],[10,10,"City","High",0,1600,486.4,486.4,243.2],[11,10,"City","High",0,1600,486.4,486.4,291.84],[12,10,"River","Very Low",0,0,0,0,0],[13,10,"River","Very Low",0,0,0,0,0],[14,10,"City","High",0,1600,486.4,291.84,291.84],[15,10,"Forest","High",0,100,30.4,18.24,18.24],[16,10,"Forest","Low",0,100,11.4,6.84,11.4],[17,10,"Rural area","Low",0,200,22.8,11.4,11.4],[18,10,"Rural area","Low",0,200,22.8,11.4,11.4],[19,10,"Rural area","Low",0,200,22.8,11.4,11.4],[20,10,"Rural area","Low",0,200,22.8,11.4,11.4],[25,10,"Rural area","High",0,200,60.8,30.4,30.4],[26,10,"Rural area","High",0,200,60.8,30.4,30.4],[27,10,"River","Very Low",0,0,0,0,0],[28,10,"Mountain","Very Low",1,50,3.8,3.8,3.8],[29,10,"Mountain","Very Low",1,50,3.8,3.8,3.8],[30,10,"Forest","Very Low",1,100,7.6,7.6,7.6],[1,11,"Rural area","Very High",1,200,121.6,72.96,72.96],[2,11,"Rural area","Very High",1,200,121.6,72.96,72.96],[3,11,"Rural area","Very High",1,200,121.6,72.96,72.96],[4,11,"Rural area","Very High",1,200,121.6,121.6,121.6],[5,11,"Rural area","Very High",1,200,121.6,72.96,60.8],[6,11,"Industrial area","Very High",0,2300,1398.4,545.38,454.48],[7,11,"Industrial area","Very High",0,2300,1398.4,545.38,454.48],[8,11,"Forest","Very High",0,100,60.8,60.8,60.8],[9,11,"Forest","Very High",0,100,60.8,60.8,60.8],[10,11,"Rural area","Low",0,200,22.8,22.8,22.8],[11,11,"Rural area","Low",0,200,22.8,22.8,22.8],[12,11,"River","Low",0,0,0,0,0],[13,11,"Rural area","Low",0,200,22.8,22.8,22.8],[14,11,"Rural area","Low",0,200,22.8,13.68,22.8],[15,11,"Rural area","Low",0,200,22.8,13.68,22.8],[16,11,"Industrial area","Very High",0,2300,1398.4,839.04,699.2],[17,11,"Industrial area","Very High",0,2300,1398.4,699.2,699.2],[18,11,"Rural area","Low",0,200,22.8,11.4,11.4],[19,11,"Rural area","Low",0,200,22.8,11.4,11.4],[20,11,"Rural area","Low",0,200,22.8,11.4,11.4],[27,11,"River","Very Low",0,0,0,0,0],[28,11,"Forest","Very Low",1,100,7.6,7.6,7.6],[29,11,"Mountain","Very Low",1,50,3.8,3.8,3.8],[1,12,"Mountain","Very Low",1,50,3.8,3.8,3.8],[2,12,"Mountain","Very Low",1,50,3.8,3.8,3.8],[3,12,"Mountain","Very Low",1,50,3.8,3.8,3.8],[4,12,"Mountain","Very Low",1,50,3.8,3.8,3.8],[5,12,"Mountain","Very Low",1,50,3.8,2.28,1.9],[6,12,"Forest","Very Low",1,100,7.6,4.56,3.8],[7,12,"Forest","Very High",1,100,60.8,36.48,30.4],[8,12,"Forest","Very High",0,100,60.8,60.8,60.8],[9,12,"Forest","Very High",0,100,60.8,60.8,60.8],[10,12,"Rural area","Very High",0,200,121.6,121.6,121.6],[11,12,"Rural area","Very High",0,200,121.6,121.6,121.6],[12,12,"River","Low",0,0,0,0,0],[13,12,"Rural area","Low",0,200,22.8,22.8,22.8],[14,12,"Rural area","Low",0,200,22.8,22.8,22.8],[15,12,"Rural area","Low",0,200,22.8,22.8,22.8],[16,12,"Rural area","Low",0,200,22.8,22.8,22.8],[17,12,"Forest","Low",0,100,11.4,5.7,5.7],[18,12,"Forest","Low",0,100,11.4,5.7,5.7],[19,12,"Rural area","Low",0,200,22.8,11.4,11.4],[1,13,"Mountain","Very Low",1,50,3.8,3.8,3.8],[2,13,"Mountain","Very Low",1,50,3.8,3.8,3.8],[3,13,"Mountain","Very Low",1,50,3.8,3.8,3.8],[4,13,"Mountain","Very Low",1,50,3.8,3.8,3.8],[5,13,"Mountain","Very Low",1,50,3.8,3.8,3.8],[6,13,"Mountain","Very Low",1,50,3.8,3.8,3.8],[7,13,"Rural area","Very High",1,200,121.6,72.96,60.8],[8,13,"Rural area","Very High",0,200,121.6,72.96,60.8],[9,13,"Rural area","Very High",0,200,121.6,72.96,60.8],[10,13,"Rural area","Very High",0,200,121.6,121.6,121.6],[11,13,"Rural area","Very High",0,200,121.6,121.6,121.6],[12,13,"River","Very High",0,0,0,0,0],[13,13,"Rural area","Low",0,200,22.8,22.8,22.8],[14,13,"Forest","Low",0,100,11.4,11.4,11.4],[15,13,"Forest","Low",0,100,11.4,11.4,11.4],[2,14,"Mountain","Very Low",1,50,3.8,3.8,3.8],[3,14,"Mountain","Very Low",1,50,3.8,3.8,3.8],[4,14,"Mountain","Very Low",1,50,3.8,3.8,3.8],[5,14,"Mountain","Very Low",1,50,3.8,3.8,3.8],[6,14,"Rural area","Very Low",1,200,15.2,15.2,15.2],[7,14,"Forest","Very High",0,100,60.8,36.48,30.4],[8,14,"Industrial area","Very High",0,2300,1398.4,545.38,454.48],[9,14,"Industrial area","Very High",0,2300,1398.4,545.38,454.48],[10,14,"Forest","Very High",0,100,60.8,60.8,60.8],[11,14,"Rural area","Very High",0,200,121.6,121.6,121.6],[3,15,"Rural area","Very Low",0,200,15.2,15.2,15.2],[4,15,"Rural area","Very Low",1,200,15.2,15.2,15.2],[5,15,"Rural area","Very Low",1,200,15.2,15.2,15.2],[6,15,"Rural area","Very Low",0,200,15.2,15.2,15.2],[7,15,"Rural area","Very High",0,200,121.6,72.96,60.8],[8,15,"Forest","Very High",0,100,60.8,23.71,19.76],[9,15,"Industrial area","Very High",0,2300,1398.4,545.38,454.48],[10,15,"Forest","Very High",0,100,60.8,60.8,60.8],[11,15,"Forest","Very High",0,100,60.8,60.8,60.8],[5,16,"Forest","Very Low",0,100,7.6,7.6,7.6],[6,16,"Forest","Very Low",0,100,7.6,7.6,7.6],[7,16,"Rural area","Very High",0,200,121.6,121.6,121.6],[8,16,"Rural area","Very High",0,200,121.6,121.6,121.6],[9,16,"Rural area","Very High",0,200,121.6,121.6,121.6]]</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const bn=n=>'$'+(n/1000).toFixed(n>=10000?1:2)+'bn';
+const L=c=>c<=26?String.fromCharCode(64+c):'A'+String.fromCharCode(38+c);
+
+/* ---------- data ---------- */
+const R=JSON.parse($('#regions').textContent).map(([c,r,t,z,m,v,b,a,bb])=>({c,r,t,z,m,v,base:b,A:a,B:bb,ref:L(c)+r}));
+const TER={'Rural area':'#9b9b97','Forest':'#6f8f5f','Mountain':'#b5bdd6','River':'#3f86d6','Bridge':'#a87a52','City':'#e6d6b0','Capital':'#d9825b','Industrial area':'#4c4846','Reservoir':'#24489a','Airport':'#d3d6e8'};
+const TZ={'Very Low':['#e7ecdc',.10],'Low':['#f2df92',.15],'Medium':['#f1b45a',.25],'High':['#e8703a',.40],'Very High':['#c8241f',.80]};
+const EQ={
+  jet:{n:'Fighter jet squadron',cut:'−50% chance of damage, 10×10 regions',col:'#f0b88a'},
+  bat:{n:'Air-defence battery',cut:'−40% chance of damage, 3×3 regions',col:'#ffffff'},
+  tank:{n:'Tank company',cut:'−35%, stacks on air defence, 2×2 regions',col:'#ff5a4f'},
+  radar:{n:'Radar network',cut:'+10 points for air systems, 7×7 regions',col:'#7fb4ff'},
+  hard:{n:'Site hardening',cut:'−50% damage if the region is hit',col:'#ffffff'}};
+const A_ITEMS=[['jet',17,3,26,12,'Instalments',630],['bat',5,10,7,12,'Instalments',138],['bat',12,2,14,4,'Instalments',138],['bat',7,13,9,15,'Instalments',138],['bat',14,9,16,11,'Instalments',138],['bat',1,9,3,11,'Instalments',138],['tank',8,14,9,15,'Instalments',86],['tank',6,10,7,11,'Instalments',86]];
+const B_ITEMS=[['jet',17,3,26,12,'Instalments',630],['bat',5,10,7,12,'Instalments',138],['bat',12,2,14,4,'Instalments',138],['bat',7,13,9,15,'Instalments',138],['bat',10,8,12,10,'Instalments',138],['bat',13,8,15,10,'Instalments',138],['bat',1,9,3,11,'Instalments',138],['radar',12,2,18,8,'Instalments',116],['radar',4,9,10,15,'Instalments',116],['tank',6,10,7,11,'Instalments',86],['tank',8,14,9,15,'Upfront',null],['tank',23,7,24,8,'Instalments',86],['tank',22,5,23,6,'Instalments',86],['tank',17,6,18,7,'Instalments',86],['hard',16,11,16,11,'Instalments',66],['hard',5,10,5,10,'Instalments',66]];
+const PLAN={
+  A:{items:A_ITEMS,spend:7460,dmg:34436,avoid:21880,per:2.93,hosp:0,years:[1492,1492,1492,1492,1492],hy:[0,0,0,0,0],budget:1500},
+  B:{items:B_ITEMS,spend:11230,dmg:28793,avoid:27523,per:2.45,hosp:3730,years:[2486,2186,2186,2186,2186],hy:[986,686,686,686,686],budget:2500}};
+const BASE=56316;
+let plan='A';
+
+/* ---------- symbols ---------- */
+const SYM={
+ jet:'<path d="M0-6 1.2-1.5 6 1v1.6L1.1 1.4.8 4.2 2.4 5.6v1H-2.4v-1L-.8 4.2-1.1 1.4-6 2.6V1l4.8-2.5z"/>',
+ bat:'<rect x="-5.5" y="2" width="11" height="3" rx="1"/><path d="M-4 2 3-4.5l1.6 1.6L-1.4 2z"/><path d="M-1.5 2 4.2-2.8 5.4-1.6.6 2z"/><circle cx="-3.5" cy="5.6" r="1"/><circle cx="3.5" cy="5.6" r="1"/>',
+ tank:'<rect x="-6" y="1" width="12" height="4" rx="2"/><rect x="-3.2" y="-2.4" width="6" height="3.6" rx="1.2"/><rect x="2.4" y="-1.4" width="4.6" height="1.2" rx=".5"/>',
+ radar:'<path d="M-5-4a7 7 0 0 0 8.5 8.5z"/><path d="M-1 1 3-3" stroke="currentColor" stroke-width="1"/><circle cx="3.4" cy="-3.4" r="1.1"/><path d="M-2 5h5l-1 1.6h-3z"/>',
+ hard:'<path d="M0-6 5.5-4v3.6C5.5 2.8 3 5.2 0 6.4-3 5.2-5.5 2.8-5.5-.4V-4z"/>'};
+const icon=(k,s=28)=>`<svg viewBox="-8 -8 16 16" width="${s}" height="${s}" aria-hidden="true"><circle r="7.6" fill="${EQ[k].col}"/><g fill="#121212" color="#121212">${SYM[k]}</g></svg>`;
+
+/* ---------- hero map ---------- */
+$('#hg').innerHTML=R.map(d=>`<rect x="${(d.c-1)*10}" y="${(d.r-1)*10}" width="9.2" height="9.2" rx="1.2" fill="${TER[d.t]}"/>`).join('')+
+ `<g font-family="Inter,sans-serif" font-weight="700" font-size="6" fill="#f4f2ec"><text x="246" y="40">Capital</text><path d="M236 52 244 42" stroke="#f4f2ec" stroke-width=".7"/></g>`;
+
+/* ---------- risk years ---------- */
+const YRS=[
+ [2027,15,'Military exercises by the eastern neighbour increase the perceived threat. However, decades of peace and strong economic ties reduce the risk of conflict.'],
+ [2028,10,'The risk decreases because the neighbour’s new military capabilities are not yet fully operational. Both countries also have significant economic interests to protect.'],
+ [2029,18,'The risk peaks as the neighbour’s new military capabilities become operational, potentially shifting the military balance of power.'],
+ [2030,17,'The risk decreases slightly. Although military tensions remain, high maintenance costs and economic interdependence discourage conflict.'],
+ [2031,16,'The risk remains relatively stable. Despite ongoing military tensions, the economic costs of war make conflict unattractive.']];
+$('#bars').innerHTML=YRS.map(([y,p],i)=>`<button class="bar${p===18?' peak':''}" data-i="${i}" aria-label="${y}: ${p}%"><span>${p}%</span><b style="height:${p/20*88}%"></b></button>`).join('');
+$('#blab').innerHTML=YRS.map(([y])=>`<span>${y}</span>`).join('');
+let ry=-1;
+const setYear=i=>{ if(i===ry)return; ry=i; const [y,p,t]=YRS[i];
+  $('#ryear').firstChild.nodeValue=y+' '; $('#rpeak').textContent=p===18?'peak year':'';
+  $('#rtxt').textContent=t;
+  $$('.bar').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const o={v:+$('#rpct').textContent};
+  if(window.gsap&&!RM) gsap.to(o,{v:p,duration:.5,ease:'power2.out',onUpdate:()=>$('#rpct').textContent=Math.round(o.v)});
+  else $('#rpct').textContent=p;
+};
+setYear(0);
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)setYear(+b.dataset.i)});
+
+/* ---------- discrepancy chart ---------- */
+const GEN=[25,20,15,10,10],INT=[5,10,25,30,35],OUR=YRS.map(y=>y[1]);
+const disc=$('#disc');
+const drawDisc=()=>{const w=disc.clientWidth,h=disc.clientHeight,pl=34,pr=16,pt=14,pb=28;
+  const x=i=>pl+i*(w-pl-pr)/4,y=v=>pt+(1-v/40)*(h-pt-pb);
+  const line=(a,c,sw)=>`<path d="${a.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('')}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`+a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${sw+1.5}" fill="${c}"/>`).join('');
+  let s=[0,10,20,30,40].map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}%</text>`).join('');
+  s+=YRS.map((d,i)=>`<text x="${x(i)}" y="${h-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${d[0]}</text>`).join('');
+  s+=line(GEN,'var(--s)',2.5)+line(INT,'var(--r)',2.5)+line(OUR,'var(--ink)',4);
+  disc.innerHTML=s;};
+const roDisc=new ResizeObserver(drawDisc);roDisc.observe(disc);
+
+/* ---------- main map ---------- */
+const msvg=$('#msvg');
+const cells=R.map((d,i)=>`<rect class="c" data-i="${i}" x="${(d.c-1)*10+.4}" y="${(d.r-1)*10+.4}" width="9.2" height="9.2" rx="1.4"/>`).join('');
+const pass=`<g class="pass"><rect x="10" y="90" width="30" height="10" fill="none" stroke="#ff5a4f" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="2" y="87" font-size="5.6" fill="#ff8a80" stroke="#121212" stroke-width="1.6" paint-order="stroke">Western Mountain Pass · not fortified</text></g>`;
+const labels=`<g font-size="5.6" fill="#fff" stroke="#121212" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round"><text x="241" y="47">Capital</text><text x="215" y="101" text-anchor="middle">Capital Airport</text></g>`;
+msvg.innerHTML=`<defs><pattern id="hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="2.4" fill="#fff"/></pattern></defs><g id="cells">${cells}</g>${pass}<g class="ovs" id="ovs"></g>${labels}`;
+const cellEls=$$('#cells .c');
+const inR=(d,it)=>d.c>=it[1]&&d.c<=it[3]&&d.r>=it[2]&&d.r<=it[4];
+const dmgCol=v=>{const t=Math.min(1,Math.sqrt(v/1400));const a=t<.5?['#22332a','#e9a46a',t/.5]:['#e9a46a','#c2412b',(t-.5)/.5];
+  const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const p=h(a[0]),q=h(a[1]);return `rgb(${p.map((x,i)=>Math.round(x+(q[i]-x)*a[2])).join(',')})`};
+let mode='terrain',sel=null;
+const SCALES={
+ terrain:Object.entries(TER).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join(''),
+ threat:Object.entries(TZ).map(([k,[c,p]])=>`<span><i style="background:${c}"></i>${k} ${p*100}%</span>`).join(''),
+ before:`<span><i style="background:${dmgCol(0)}"></i>$0</span><span><i style="background:${dmgCol(350)}"></i>$350M</span><span><i style="background:${dmgCol(1400)}"></i>$1.4bn+ expected damage 2027–31</span>`};
+SCALES.after=SCALES.before;
+const paint=()=>{R.forEach((d,i)=>{const f=mode==='terrain'?TER[d.t]:mode==='threat'?TZ[d.z][0]:dmgCol(mode==='before'?d.base:d[plan]);cellEls[i].setAttribute('fill',f)});
+  const sc=$('#scale');sc.innerHTML=SCALES[mode];sc.style.flexWrap='wrap';};
+const ovs=$('#ovs');
+const drawOv=()=>{const it=PLAN[plan].items;
+  ovs.innerHTML=it.map((x,j)=>{const [k,c0,r0,c1,r1]=x;const X=(c0-1)*10,Y=(r0-1)*10,W=(c1-c0+1)*10,H=(r1-r0+1)*10;
+    let cx=X+W/2,cy=Y+H/2;if(k==='jet'){cx=215;cy=85}
+    const box=k==='hard'?`<rect x="${X+.4}" y="${Y+.4}" width="9.2" height="9.2" fill="url(#hatch)" opacity=".9"/>`:
+      `<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="2" fill="${k==='jet'?'none':EQ[k].col}" fill-opacity="${k==='radar'?.06:.1}" stroke="${EQ[k].col}" stroke-width="${k==='jet'?1.3:1}" stroke-dasharray="${k==='jet'?'3 2':k==='radar'?'1 1.6':'none'}"/>`;
+    const s=k==='jet'?1.25:k==='hard'?.55:.8;
+    return `<g class="ov" data-j="${j}">${box}<g class="ic" transform="translate(${cx} ${cy}) scale(${s})"><circle r="7.6" fill="${EQ[k].col}" stroke="#121212" stroke-width=".8"/><g fill="#121212" color="#121212">${SYM[k]}</g></g></g>`}).join('');
+  if(window.gsap&&!RM) gsap.from('#ovs .ic',{scale:0,transformOrigin:'50% 50%',duration:.55,ease:'back.out(2)',stagger:.04});
+  $('#eq').innerHTML=it.map((x,j)=>{const [k,c0,r0,c1,r1,pay,py]=x;const ref=L(c0)+r0+(c1!==c0||r1!==r0?':'+L(c1)+r1:'');
+    return `<li><button data-j="${j}">${icon(k)}<span><b>${EQ[k].n}</b><small>${ref} · ${EQ[k].cut}</small></span><em>${py?'$'+py+'M/yr':'$320M then $20M/yr'}</em></button></li>`}).join('');
+};
+const stat=()=>{const p=PLAN[plan];
+  $('#mstats').innerHTML=[[bn(p.spend),'spent 2027–31'],[bn(p.dmg),'expected damage left'],[bn(p.avoid),'damage avoided',1],['$'+p.per.toFixed(2),'avoided per $1 spent']]
+   .map(([b,s,a])=>`<div class="${a?'acc':''}"><b>${b}</b><span>${s}</span></div>`).join('');};
+const info=()=>{const el=$('#info');
+  if(!sel){const p=PLAN[plan];el.innerHTML=`<h3>Plan ${plan}</h3><p>${plan==='A'?'One fighter squadron flying from Capital Airport, five air-defence batteries and two tank companies, all bought in 2027.':'Plan A plus two batteries over the cities, two radar networks, three tank companies around the Capital and site hardening of two industrial regions.'}</p><p style="color:#56615a">Tap any region on the map for its numbers. Tap a unit to see its reach.</p>`;return}
+  const d=R[sel];const cov=PLAN[plan].items.filter(it=>inR(d,it)).map(it=>EQ[it[0]].n);const cut=d.base?1-d[plan]/d.base:0;
+  el.innerHTML=`<h3>${d.ref} · ${d.t}</h3><div class="dd"><span>Threat zone</span><b>${d.z} (${TZ[d.z][1]*100}% if war)</b><span>Economic value</span><b>$${fmt(d.v)}M</b><span>Expected damage, no defence</span><b>$${d.base.toFixed(1)}M</b><span>With Plan ${plan}</span><b>$${d[plan].toFixed(1)}M${d.base?` (−${Math.round(cut*100)}%)`:''}</b><span>Protected by</span><b>${cov.length?[...new Set(cov)].join(', '):'Nothing'}</b></div>`;};
+msvg.addEventListener('click',e=>{const c=e.target.closest('.c');cellEls.forEach(x=>x.classList.remove('sel'));if(c&&+c.dataset.i!==sel){sel=+c.dataset.i;c.classList.add('sel')}else sel=null;info()});
+const hi=j=>{ovs.classList.toggle('dim',j!=null);$$('#ovs .ov').forEach(o=>o.classList.toggle('hi',+o.dataset.j===j));$$('#eq button').forEach(b=>b.classList.toggle('hi',+b.dataset.j===j))};
+$('#eq').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)hi(+b.dataset.j)});
+$('#eq').addEventListener('mouseleave',()=>hi(null));
+$('#eq').addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)hi(+b.dataset.j)});
+$('#eq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)hi(+b.dataset.j)});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
+
+/* ---------- finance ---------- */
+const yrs=$('#yrs');
+yrs.insertAdjacentHTML('beforeend',[0,1,2,3,4].map(i=>`<div class="yr"><div class="h"></div><div class="d"></div></div>`).join(''));
+const finance=()=>{const p=PLAN[plan],max=2700,H=yrs.clientHeight||340;
+  $$('#yrs .yr').forEach((y,i)=>{const t=p.years[i],h=p.hy[i];y.querySelector('.d').style.height=((t-h)/max*100)+'%';y.querySelector('.h').style.height=(h/max*100)+'%';
+  });
+  $('#ylab').innerHTML=p.years.map((t,i)=>`<span>${2027+i}<b>$${fmt(t)}M</b></span>`).join('');
+  $('#bline').style.bottom=(1500/max*100)+'%';
+  $('#fh').textContent=plan==='A'?'$1.492 billion a year, inside a $1.5 billion budget':'$2.2–2.5 billion a year, with $3.73 billion of hospital money';
+  const it=p.items;
+  $('#itab tbody').innerHTML=it.map(([k,c0,r0,c1,r1,pay,py])=>`<tr><td>${EQ[k].n}</td><td>${L(c0)+r0+(c1!==c0||r1!==r0?':'+L(c1)+r1:'')}</td><td>${pay}</td><td class="n">${py?py:'320 / 20'}</td><td class="n">${py?fmt(py*5):'400'}</td></tr>`).join('');
+  $('#itab tfoot').innerHTML=`<tr><td>Total spend</td><td></td><td></td><td class="n">${plan==='A'?'1,492':'2,486 / 2,186'}</td><td class="n">${fmt(p.spend)}</td></tr>`;};
+
+/* ---------- oil verdict, econ ---------- */
+$('#dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<83?'n':''}"></i>`).join('');
+let eProg=RM?1:0;
+const econ=()=>{const p=PLAN[plan],v=BASE-(BASE-p.dmg)*eProg;$('#eval').textContent=(v/1000).toFixed(3);$('#ebar').style.width=(v/BASE*100)+'%';
+  $('#elab').textContent=`With Plan ${plan}: $${(p.dmg/1000).toFixed(3)}bn · −${((1-p.dmg/BASE)*100).toFixed(1)}%`;};
+
+/* ---------- risk management ---------- */
+const NA=k=>21880*k-7460,NB=k=>27523*k-11230;
+const rmsvg=$('#rmsvg'),kin=$('#k');
+const drawRM=()=>{const w=rmsvg.clientWidth,h=rmsvg.clientHeight,pl=58,pr=14,pt=14,pb=34,k=+kin.value;
+  const x=v=>pl+(v-.25)/1.75*(w-pl-pr),y=v=>pt+(1-(v+12000)/57000)*(h-pt-pb);
+  const ln=(f,c,sw)=>`<path d="M${x(.25)} ${y(f(.25))}L${x(2)} ${y(f(2))}" stroke="${c}" stroke-width="${sw}" fill="none"/>`;
+  let s=[-10000,0,10000,20000,30000,40000].map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--ink)'}" stroke-width="${v?1:1.5}"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v?(v>0?'+':'−')+'$'+Math.abs(v/1000)+'bn':'$0'}</text>`).join('');
+  s+=[.25,.5,1,1.5,2].map(v=>`<text x="${x(v)}" y="${h-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}×</text>`).join('');
+  s+=`<rect x="${pl}" y="${y(0)}" width="${w-pl-pr}" height="${y(-12000)-y(0)}" fill="var(--r)" opacity=".07"/>`;
+  s+=ln(NA,'var(--ink)',3)+ln(NB,'var(--r)',3);
+  const ba=7460/21880,bb=11230/27523,cr=3770/5643;
+  s+=`<circle cx="${x(ba)}" cy="${y(0)}" r="5" fill="var(--ink)"/>`;
+  s+=`<circle cx="${x(bb)}" cy="${y(0)}" r="5" fill="var(--r)"/>`;
+  s+=`<circle cx="${x(cr)}" cy="${y(NA(cr))}" r="4" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<line x1="${x(k)}" x2="${x(k)}" y1="${pt}" y2="${h-pb}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${x(k)}" cy="${y(NA(k))}" r="6" fill="var(--y)" stroke="var(--ink)" stroke-width="2"/><circle cx="${x(k)}" cy="${y(NB(k))}" r="6" fill="var(--y)" stroke="var(--r)" stroke-width="2"/>`;
+  s+=`<g font-size="13" font-weight="700" stroke="var(--bg)" stroke-width="4" paint-order="stroke"><text x="${x(1.65)}" y="${y(NB(1.65))-12}" text-anchor="end" fill="var(--r)">Plan B</text><text x="${x(1.65)}" y="${y(NA(1.65))+22}" fill="var(--ink)">Plan A</text></g>`;
+  rmsvg.innerHTML=s;
+  const a=NA(k),b=NB(k),sg=v=>(v<0?'−':'+')+'$'+(Math.abs(v)/1000).toFixed(2)+'bn';
+  $('#kout').textContent=k.toFixed(2)+'×';
+  $('#roa b').textContent=sg(a);$('#rob b').textContent=sg(b);
+  $('#roa').className=(a<0?'neg ':'')+(a>=b?'win':'');$('#rob').className=(b<0?'neg ':'')+(b>a?'win':'');};
+kin.addEventListener('input',drawRM);
+const roRM=new ResizeObserver(drawRM);roRM.observe(rmsvg);
+
+/* ---------- plan switching ---------- */
+const setPlan=p=>{plan=p;$$('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===p));
+  $('#oilv').textContent=p==='A'?'Plan A: reject the oil deal':'Plan B: accept the oil deal';
+  paint();drawOv();stat();info();finance();econ();};
+$$('[data-plan]').forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.plan)));
+setPlan('A');
+
+/* ---------- motion ---------- */
+const nav=$('#nav'),sw=$('#sw');
+const onScroll=()=>{const y=scrollY,hh=innerHeight*.6;nav.classList.toggle('on',y>hh);sw.classList.toggle('on',['#dip','#finance','#econ'].some(id=>{const r=$(id).getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>innerHeight*.45}));
+  let cur=null;$$('#nav .scroll a').forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a});
+  $$('#nav .scroll a').forEach(a=>a.classList.toggle('cur',a===cur));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+if(window.gsap&&window.ScrollTrigger&&!RM){
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis=null;
+  if(window.Lenis){try{lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}catch(e){lenis=null}}
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-60}):t.scrollIntoView({behavior:'smooth'})}));
+
+  /* intro */
+  gsap.from('#hero h1 i',{yPercent:110,duration:1.1,ease:'expo.out',stagger:.12,delay:.1});
+  gsap.from('#hbg',{scale:1.18,duration:3.2,ease:'power2.out'});
+  gsap.from('#hero .foot > *',{y:30,opacity:0,duration:.9,delay:.8,stagger:.1});
+
+  /* hero: map zooms into the capital, iris opens */
+  const ht=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=200%',scrub:.7,pin:true,invalidateOnRefresh:true}});
+  const hsvg=$('#hsvg');
+  const cap=()=>{const r=hsvg.getBoundingClientRect();return [r.left+r.width*225/320,r.top+r.height*62/160]};
+  ht.to('#hbgi',{scale:1.45,ease:'none',duration:1.6},0)
+    .to('#hero h1',{y:-140,opacity:0,ease:'power1.in',duration:.45},0)
+    .to('#hero .foot,#hero .top',{opacity:0,duration:.25},0)
+    .to('#hdark',{opacity:.9,ease:'power1.in',duration:.45},.2)
+    .to('#hmap',{opacity:1,duration:.15},.35)
+    .fromTo('#hg rect',{x:()=>gsap.utils.random(-320,320),y:()=>gsap.utils.random(-200,200),rotation:()=>gsap.utils.random(-120,120),opacity:0,transformOrigin:'50% 50%'},{x:0,y:0,rotation:0,opacity:1,ease:'power3.out',duration:.5,stagger:{amount:.25,from:'random'}},.35)
+    .to('#hg',{scale:4,svgOrigin:'225 62',ease:'power2.in',duration:.5},1.1)
+    .to(hsvg,{x:()=>innerWidth/2-cap()[0],y:()=>innerHeight/2-cap()[1],ease:'power1.inOut',duration:.5},1.1);
+  gsap.fromTo('#pbg',{xPercent:3,yPercent:-4},{xPercent:-3,yPercent:4,ease:'none',scrollTrigger:{trigger:'#pass',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('#ebg',{yPercent:-8,scale:1.1},{yPercent:6,scale:1,ease:'none',scrollTrigger:{trigger:'#end',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  /* marquee */
+
+  /* risk: pinned, scroll walks the years */
+  ScrollTrigger.create({trigger:'#risk',start:'top top',end:'+=220%',pin:true,onUpdate:s=>setYear(Math.min(4,Math.floor(s.progress*5)))});
+  gsap.from('#bars .bar b',{scaleY:0,transformOrigin:'50% 100%',stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#risk',start:'top 70%'}});
+
+  /* conclusion: words light up */
+  const rev=$('#rev');rev.innerHTML=rev.textContent.split(' ').map(w=>`<w>${w}</w>`).join(' ');
+  gsap.fromTo('#rev w',{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#concl',start:'top 75%',end:'bottom 45%',scrub:true}});
+
+  /* plans slide in */
+  gsap.from('.plan',{y:80,opacity:0,duration:1,ease:'expo.out',stagger:.15,scrollTrigger:{trigger:'.plans',start:'top 80%'}});
+  gsap.from('.plan .tag',{scale:.4,rotation:-12,duration:1.1,ease:'back.out(1.8)',stagger:.15,scrollTrigger:{trigger:'.plans',start:'top 80%'}});
+
+  /* map: rounded window opens to full bleed */
+  gsap.fromTo('#map',{clipPath:'inset(6% 5% 0% 5% round 40px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#map',start:'top bottom',end:'top 25%',scrub:true}});
+  gsap.from('#cells .c',{opacity:0,scale:0,transformOrigin:'50% 50%',duration:.6,ease:'power3.out',stagger:{amount:.8,grid:[16,32],from:'center'},scrollTrigger:{trigger:'#msvg',start:'top 80%'}});
+
+  /* mountain pass: horizontal scroll */
+  const pass=$('#pass'),tr=$('#ptrack');
+  {
+    pass.classList.add('h');
+    const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+    const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:pass,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.5,invalidateOnRefresh:true}});
+  }
+
+  /* diplomacy / oil halves */
+  gsap.from('#hd',{x:-120,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#dip .split',start:'top 80%'}});
+  gsap.from('#ho',{x:120,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#dip .split',start:'top 80%'}});
+  gsap.from('#dots i',{scale:0,duration:.4,stagger:.008,scrollTrigger:{trigger:'#dots',start:'top 85%'}});
+  gsap.from('.rbar i',{width:0,duration:1.1,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.rbar',start:'top 85%'}});
+
+  /* finance bars rise */
+  gsap.from('#yrs .yr',{yPercent:100,opacity:0,duration:.9,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'#yrs',start:'top 80%'}});
+
+  /* economic: pinned countdown */
+  eProg=0;econ();
+  const eo={p:0};
+  gsap.to(eo,{p:1,ease:'none',scrollTrigger:{trigger:'#estage',start:'top top',end:'+=130%',pin:true,scrub:.4},onUpdate:()=>{eProg=eo.p;econ()}});
+
+  /* closing: rises up */
+  gsap.from('#end h2',{yPercent:40,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#end',start:'top 70%'}});
+  gsap.from('.why',{y:40,opacity:0,duration:.9,scrollTrigger:{trigger:'.why',start:'top 90%'}});
+  gsap.from('#end .row div',{y:40,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:'#end .row',start:'top 90%'}});
+
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+} else { eProg=1; econ(); }
+}
+</script>
+</body>
+</html>
