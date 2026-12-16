@@ -232,6 +232,23 @@ tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
 
 /* economic */
 #econ{padding-top:0}
+.rac{margin-top:clamp(28px,5vh,48px);border:1px solid #ffffff2a;border-radius:20px;padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(14px,2.4vw,32px);align-items:end}
+.rac h3{margin:0 0 6px;font-size:clamp(20px,2vw,26px);color:var(--p)}
+.rac .lead{margin:0;color:#b9c2b6;font-size:15px}
+.rac .col{border-top:4px solid #ffffff30;padding-top:12px;min-width:0}
+.rac .col.a{border-color:var(--y)}
+.rac .lbl{font-size:13px;color:#b9c2b6;text-transform:uppercase;letter-spacing:.06em}
+.rac .big{font-family:Archivo,sans-serif;font-weight:900;font-stretch:115%;font-size:clamp(26px,3.6vw,52px);line-height:1;color:var(--p);margin:6px 0}
+.rac .col.a .big{color:var(--y)}
+.rac .sub{font-size:14px;color:#d7ddd3}
+.rac .sub b{color:#ff8a80;font-weight:600}
+@media(max-width:760px){.rac{grid-template-columns:1fr 1fr}.rac>div:first-child{grid-column:1/-1}}
+@media(max-width:420px){.rac .big{font-size:clamp(24px,7.4vw,32px)}}
+.rules{list-style:none;margin:16px 0 0;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 22px;border:1px solid #ffffff22;border-radius:14px;font-size:14px;color:#d7ddd3}
+.rules li{display:flex;gap:9px;align-items:flex-start}
+.rules li:before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:#2f7d4a;color:#fff;font-size:12px;display:grid;place-items:center;margin-top:1px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+
 #estage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
 #ebig{font-size:clamp(40px,15vw,220px);color:var(--y);margin:10px 0 6px}
 #ebig small{display:block;margin-top:.15em;font-size:.32em;color:var(--p);font-stretch:110%}
@@ -391,6 +408,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
           <div class="seg" role="group" aria-label="Map layer" id="modes"><button data-m="terrain" aria-pressed="true">Terrain</button><button data-m="threat" aria-pressed="false">Threat</button><button data-m="before" aria-pressed="false">Risk before</button><button data-m="after" aria-pressed="false">Risk after</button></div>
           <div class="scale" id="scale"></div>
         </div>
+        <ul class="rules" aria-label="Case rules checked">
+          <li>The jet squadron flies from Capital Airport, at the centre of its coverage</li>
+          <li>No tank company covers mountains or rivers</li>
+          <li>Plan B’s radar networks stand on mountainous terrain</li>
+        </ul>
       </div>
       <div class="side">
         <div class="stats" id="mstats"></div>
@@ -481,6 +503,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
         <p>Although the strategy requires significant government expenditure, the reduction in potential economic damage is substantially greater than the investment itself. Therefore, Plan A provides a positive economic return and helps minimise Centerland’s total expected economic costs.</p>
         <p>As an alternative, Plan B would reduce the expected economic damage even further, to $28.793 billion. Although this requires a higher defence investment of $11.23 billion, it avoids an additional $5.64 billion in economic damage compared to Plan A. However, this would require redirecting $3.73 billion from the healthcare budget, creating an opportunity cost for public services.</p>
       </div>
+    </div>
+    <div class="rac">
+      <div><h3>Total risk-adjusted cost</h3><p class="lead">Defence spending plus the expected damage that remains, 2027–2031.</p></div>
+      <div class="col a"><div class="lbl">Plan A · recommended</div><div class="big">$41.9bn</div><div class="sub">$7.46bn spend + $34.44bn damage<br>Healthcare budget untouched</div></div>
+      <div class="col"><div class="lbl">Plan B · contingency</div><div class="big">$40.0bn</div><div class="sub">$11.23bn spend + $28.79bn damage<br><b>+ $3.73bn healthcare forgone</b></div></div>
     </div>
   </div>
 </section>
